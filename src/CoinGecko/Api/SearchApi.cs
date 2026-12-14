@@ -33,7 +33,7 @@ public sealed class SearchApi
     /// Search Queries
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Search"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -52,14 +52,14 @@ public sealed class SearchApi
             EmptyBody.Instance,
             JsonResponse.Create<Search>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
     /// <summary>
     /// Trending Search List
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="TrendingSearch"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -77,7 +77,7 @@ public sealed class SearchApi
             EmptyBody.Instance,
             JsonResponse.Create<TrendingSearch>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 }

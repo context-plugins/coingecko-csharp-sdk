@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using CoinGecko.Core.Models;
 
@@ -9,25 +10,41 @@ public record Nft
     /// NFT collection ID
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// NFT collection name
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// NFT collection symbol
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// NFT collection thumb image URL
     /// </summary>
     [JsonPropertyName("thumb")]
-    public required string Thumb { get; init; }
+    public required string Thumb
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

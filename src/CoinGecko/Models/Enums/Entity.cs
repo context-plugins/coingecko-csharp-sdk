@@ -5,7 +5,7 @@ using CoinGecko.Core.Enum;
 namespace CoinGecko.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Entity>))]
-public sealed record Entity : OpenStringEnum<Entity>
+public sealed class Entity : OpenStringEnum<Entity>
 {
     private Entity(string value) : base(value)
     {

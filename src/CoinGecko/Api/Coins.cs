@@ -34,14 +34,14 @@ public sealed class Coins
     /// Coins Categories List with Market Data
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Category1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="CategoryCoinsCategories"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// To query all the coins categories with market data (market cap, volume, etc.) on CoinGecko
     /// </remarks>
-    public Task<IReadOnlyList<Category1>> CoinsCategories(CoinsCategoriesRequest request,
+    public Task<IReadOnlyList<CategoryCoinsCategories>> CoinsCategories(CoinsCategoriesRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -51,16 +51,16 @@ public sealed class Coins
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<IReadOnlyList<Category1>>(),
+            JsonResponse.Create<IReadOnlyList<CategoryCoinsCategories>>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
     /// <summary>
     /// Coins Categories List
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="CategoriesList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -78,7 +78,7 @@ public sealed class Coins
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<CategoriesList>>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -86,7 +86,7 @@ public sealed class Coins
     /// Coin Data by Token Address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CoinsContractAddress"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -105,7 +105,7 @@ public sealed class Coins
             EmptyBody.Instance,
             JsonResponse.Create<CoinsContractAddress>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -113,7 +113,7 @@ public sealed class Coins
     /// Coin Data by ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CoinsId"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -141,7 +141,7 @@ public sealed class Coins
             EmptyBody.Instance,
             JsonResponse.Create<CoinsId>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -149,7 +149,7 @@ public sealed class Coins
     /// Coin Historical Data by ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CoinsIdHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -168,7 +168,7 @@ public sealed class Coins
             EmptyBody.Instance,
             JsonResponse.Create<CoinsIdHistory>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -176,7 +176,7 @@ public sealed class Coins
     /// Coin Historical Chart Data by ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CoinsMarketChart"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -200,7 +200,7 @@ public sealed class Coins
             EmptyBody.Instance,
             JsonResponse.Create<CoinsMarketChart>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -208,7 +208,7 @@ public sealed class Coins
     /// Coin Historical Chart Data within Time Range by ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CoinsMarketChart"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -232,7 +232,7 @@ public sealed class Coins
             EmptyBody.Instance,
             JsonResponse.Create<CoinsMarketChart>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -240,7 +240,7 @@ public sealed class Coins
     /// Coin OHLC Chart by ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="double"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -263,7 +263,7 @@ public sealed class Coins
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<IReadOnlyList<double>>>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -271,7 +271,7 @@ public sealed class Coins
     /// Coin Tickers by ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CoinsIdTickers"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -297,7 +297,7 @@ public sealed class Coins
             EmptyBody.Instance,
             JsonResponse.Create<CoinsIdTickers>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -305,7 +305,7 @@ public sealed class Coins
     /// Coins List
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="CoinsList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -324,7 +324,7 @@ public sealed class Coins
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<CoinsList>>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -332,7 +332,7 @@ public sealed class Coins
     /// Coins List with Market Data
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="CoinsMarket"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -366,7 +366,7 @@ public sealed class Coins
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<CoinsMarket>>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -374,7 +374,7 @@ public sealed class Coins
     /// Coin Historical Chart Data by Token Address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CoinsMarketChart"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -398,7 +398,7 @@ public sealed class Coins
             EmptyBody.Instance,
             JsonResponse.Create<CoinsMarketChart>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -406,7 +406,7 @@ public sealed class Coins
     /// Coin Historical Chart Data within Time Range by Token Address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CoinsMarketChart"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -430,7 +430,7 @@ public sealed class Coins
             EmptyBody.Instance,
             JsonResponse.Create<CoinsMarketChart>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 }

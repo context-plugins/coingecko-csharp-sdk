@@ -110,7 +110,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 | Type | Source |
 | --- | --- |
 | `PoolTokenInfoContractAddressRequest` | `src/CoinGecko/Requests/Onchain/PoolTokenInfoContractAddressRequest.cs` |
-| `Include2` | `src/CoinGecko/Models/Enums/Include2.cs` |
+| `IncludePoolTokenInfoContractAddress` | `src/CoinGecko/Models/Enums/IncludePoolTokenInfoContractAddress.cs` |
 | `PoolTokensInfo` | `src/CoinGecko/Models/PoolTokensInfo.cs` |
 
 ### PoolTradesContractAddress
@@ -203,7 +203,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 | Type | Source |
 | --- | --- |
 | `TokensInfoRecentUpdatedRequest` | `src/CoinGecko/Requests/Onchain/TokensInfoRecentUpdatedRequest.cs` |
-| `Include3` | `src/CoinGecko/Models/Enums/Include3.cs` |
+| `IncludeTokensInfoRecentUpdated` | `src/CoinGecko/Models/Enums/IncludeTokensInfoRecentUpdated.cs` |
 | `TokenInfoRecentlyUpdated` | `src/CoinGecko/Models/TokenInfoRecentlyUpdated.cs` |
 
 ### TopPoolsContractAddress
@@ -217,7 +217,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 | Type | Source |
 | --- | --- |
 | `TopPoolsContractAddressRequest` | `src/CoinGecko/Requests/Onchain/TopPoolsContractAddressRequest.cs` |
-| `Sort2` | `src/CoinGecko/Models/Enums/Sort2.cs` |
+| `SortTopPoolsContractAddress` | `src/CoinGecko/Models/Enums/SortTopPoolsContractAddress.cs` |
 | `Pool` | `src/CoinGecko/Models/Pool.cs` |
 
 ### TopPoolsDex

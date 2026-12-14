@@ -18,7 +18,7 @@ Accessor: `client.Entities` · Source: `src/CoinGecko/Api/Entities.cs` · 2 oper
 | --- | --- |
 | `CompaniesPublicTreasuryRequest` | `src/CoinGecko/Requests/Entities/CompaniesPublicTreasuryRequest.cs` |
 | `Entity` | `src/CoinGecko/Models/Enums/Entity.cs` |
-| `Order5` | `src/CoinGecko/Models/Enums/Order5.cs` |
+| `OrderCompaniesPublicTreasury` | `src/CoinGecko/Models/Enums/OrderCompaniesPublicTreasury.cs` |
 | `PublicTreasury` | `src/CoinGecko/Models/AnyOf/PublicTreasury.cs` |
 
 ### EntitiesList

@@ -34,7 +34,7 @@ public sealed class Nfts
     /// NFTs Collection Data by Contract Address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="NftData"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -56,7 +56,7 @@ public sealed class Nfts
             EmptyBody.Instance,
             JsonResponse.Create<NftData>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -64,7 +64,7 @@ public sealed class Nfts
     /// NFTs Collection Data by ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="NftData"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -83,7 +83,7 @@ public sealed class Nfts
             EmptyBody.Instance,
             JsonResponse.Create<NftData>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -91,7 +91,7 @@ public sealed class Nfts
     /// NFTs List
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="NfTsList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -114,7 +114,7 @@ public sealed class Nfts
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<NfTsList>>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 }

@@ -42,7 +42,7 @@ Accessor: `client.Exchanges` · Source: `src/CoinGecko/Api/Exchanges.cs` · 6 op
 | Type | Source |
 | --- | --- |
 | `ExchangesIdTickersRequest` | `src/CoinGecko/Requests/Exchanges/ExchangesIdTickersRequest.cs` |
-| `Order3` | `src/CoinGecko/Models/Enums/Order3.cs` |
+| `OrderExchangesIdTickers` | `src/CoinGecko/Models/Enums/OrderExchangesIdTickers.cs` |
 | `DexPairFormat` | `src/CoinGecko/Models/Enums/DexPairFormat.cs` |
 | `CoinsIdTickers` | `src/CoinGecko/Models/CoinsIdTickers.cs` |
 
@@ -65,13 +65,13 @@ Accessor: `client.Exchanges` · Source: `src/CoinGecko/Api/Exchanges.cs` · 6 op
 - **Auth**: `options.HeaderAuth` OR `options.QueryAuth`
 - **Signature**: `ExchangesInvoke(ExchangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `per_page` ← `PerPage`, `page` ← `Page`
-- **Returns**: `IReadOnlyList<Exchange1>`
+- **Returns**: `IReadOnlyList<ExchangeExchanges>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
 | --- | --- |
 | `ExchangesRequest` | `src/CoinGecko/Requests/Exchanges/ExchangesRequest.cs` |
-| `Exchange1` | `src/CoinGecko/Models/Exchange1.cs` |
+| `ExchangeExchanges` | `src/CoinGecko/Models/ExchangeExchanges.cs` |
 
 ### ExchangesList
 

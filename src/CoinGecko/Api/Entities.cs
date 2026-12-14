@@ -35,7 +35,7 @@ public sealed class Entities
     /// Crypto Treasury Holdings by Coin ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PublicTreasury"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -58,7 +58,7 @@ public sealed class Entities
             EmptyBody.Instance,
             JsonResponse.Create<PublicTreasury>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -66,7 +66,7 @@ public sealed class Entities
     /// Entities List
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="EntitiesList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -89,7 +89,7 @@ public sealed class Entities
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<EntitiesList>>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 }

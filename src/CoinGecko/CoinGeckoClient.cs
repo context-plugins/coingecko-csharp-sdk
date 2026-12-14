@@ -1,6 +1,7 @@
 using System.Net.Http;
 using CoinGecko.Api;
 using CoinGecko.Core;
+using CoinGecko.Core.Configuration;
 using CoinGecko.Core.Logging;
 using CoinGecko.Core.Models;
 
@@ -18,7 +19,6 @@ public sealed class CoinGeckoClient
         var queryParameterFactory = new QueryParameterFactory([]);
         var templateParamsFactory = new TemplateParamsFactory([]);
         var urlFactory = new UriFactory(queryParameterFactory, templateParamsFactory);
-        var httpStatusPolicy = new HttpStatusPolicy([]);
         var headersFactory = new HeadersFactory([
             new HeaderParam("User-Agent", "CoinGeckoClient/3.0.0 CSharp"),
             new HeaderParam("X-APIMatic-Lang", "CSharp"),
@@ -27,16 +27,20 @@ public sealed class CoinGeckoClient
             new HeaderParam("X-APIMatic-OS", RuntimeEnvironment.Os),
             new HeaderParam("X-APIMatic-Runtime", RuntimeEnvironment.Runtime),
         ]);
-        var resiliencePipelineFactory = new ResiliencePipelineFactory(options.Retry, options.TimeProvider);
-        var httpLogger = new HttpLogger(options.Logging, "CoinGeckoClient", options.TimeProvider);
+        var retryPolicy = new RetryPolicy(options.Retry, options.TimeProvider);
+        var sendTimeout = SendTimeout.Create(options.Timeout, options.TimeProvider);
+        var httpLogger = new HttpLogger(
+            options.Logging.WithEnvironmentDefaults("COIN_GECKO_LOG"),
+            "CoinGeckoClient",
+            options.TimeProvider);
         var responseContexts = new ResponseContextFactory(options.TimeProvider, options.StreamReadTimeout);
         _rawClient =
             new RawClient(
                 httpClient,
                 urlFactory,
-                httpStatusPolicy,
                 headersFactory,
-                resiliencePipelineFactory,
+                retryPolicy,
+                sendTimeout,
                 httpLogger,
                 options.Hooks,
                 responseContexts);

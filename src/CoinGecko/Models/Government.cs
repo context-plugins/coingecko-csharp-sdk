@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using CoinGecko.Core.Models;
 
@@ -9,7 +10,11 @@ public record Government
     /// Government name
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Government ticker symbol
@@ -21,7 +26,11 @@ public record Government
     /// Country code
     /// </summary>
     [JsonPropertyName("country")]
-    public required string Country { get; init; }
+    public required string Country
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Total crypto holdings

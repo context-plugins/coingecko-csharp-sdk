@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using CoinGecko.Core.Models;
 
@@ -9,19 +10,31 @@ public record Ticker
     /// Ticker base currency
     /// </summary>
     [JsonPropertyName("base")]
-    public required string Base { get; init; }
+    public required string Base
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Ticker target currency
     /// </summary>
     [JsonPropertyName("target")]
-    public required string Target { get; init; }
+    public required string Target
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Exchange information
     /// </summary>
     [JsonPropertyName("market")]
-    public required Market Market { get; init; }
+    public required Market Market
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Last price
@@ -53,13 +66,21 @@ public record Ticker
     /// Converted last price
     /// </summary>
     [JsonPropertyName("converted_last")]
-    public required ConvertedLast ConvertedLast { get; init; }
+    public required ConvertedLast ConvertedLast
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Converted trading volume
     /// </summary>
     [JsonPropertyName("converted_volume")]
-    public required ConvertedVolume ConvertedVolume { get; init; }
+    public required ConvertedVolume ConvertedVolume
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Trust score
@@ -77,19 +98,31 @@ public record Ticker
     /// Ticker timestamp
     /// </summary>
     [JsonPropertyName("timestamp")]
-    public required string Timestamp { get; init; }
+    public required string Timestamp
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Last traded timestamp
     /// </summary>
     [JsonPropertyName("last_traded_at")]
-    public required string LastTradedAt { get; init; }
+    public required string LastTradedAt
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Last fetch timestamp
     /// </summary>
     [JsonPropertyName("last_fetch_at")]
-    public required string LastFetchAt { get; init; }
+    public required string LastFetchAt
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Whether ticker is anomalous
@@ -107,7 +140,11 @@ public record Ticker
     /// Trade URL
     /// </summary>
     [JsonPropertyName("trade_url")]
-    public required string TradeUrl { get; init; }
+    public required string TradeUrl
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Token info URL
@@ -119,13 +156,21 @@ public record Ticker
     /// Base currency coin ID
     /// </summary>
     [JsonPropertyName("coin_id")]
-    public required string CoinId { get; init; }
+    public required string CoinId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Target currency coin ID
     /// </summary>
     [JsonPropertyName("target_coin_id")]
-    public required string TargetCoinId { get; init; }
+    public required string TargetCoinId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Coin market cap in USD

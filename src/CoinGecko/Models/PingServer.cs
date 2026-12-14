@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using CoinGecko.Core.Models;
 
@@ -9,7 +10,11 @@ public record PingServer
     /// API server status message
     /// </summary>
     [JsonPropertyName("gecko_says")]
-    public required string GeckoSays { get; init; }
+    public required string GeckoSays
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using CoinGecko.Core.Models;
 
@@ -9,7 +10,11 @@ public record Holding
     /// Coin ID
     /// </summary>
     [JsonPropertyName("coin_id")]
-    public required string CoinId { get; init; }
+    public required string CoinId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Amount of cryptocurrency held

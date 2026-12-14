@@ -10,25 +10,41 @@ public record CoinsMarket
     /// Coin ID
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Coin symbol
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Coin name
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Coin image URL
     /// </summary>
     [JsonPropertyName("image")]
-    public required string Image { get; init; }
+    public required string Image
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Current price in target currency
@@ -154,7 +170,7 @@ public record CoinsMarket
     /// Return on investment data
     /// </summary>
     [JsonPropertyName("roi")]
-    public required Roi2? Roi { get; init; }
+    public required RoiCoinsMarket? Roi { get; init; }
 
     /// <summary>
     /// Last updated timestamp

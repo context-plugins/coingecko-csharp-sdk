@@ -5,7 +5,7 @@ using CoinGecko.Core.Enum;
 namespace CoinGecko.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Duration>))]
-public sealed record Duration : OpenStringEnum<Duration>
+public sealed class Duration : OpenStringEnum<Duration>
 {
     private Duration(string value) : base(value)
     {

@@ -34,7 +34,7 @@ public sealed record CoinsIdTickersRequest
     /// Sort the order of responses.
     /// Default: trust_score_desc
     /// </summary>
-    public Order1? Order { get; init; }
+    public OrderCoinsIdTickers? Order { get; init; }
 
     /// <summary>
     /// Include 2% orderbook depth, i.e. <c>cost_to_move_up_usd</c> and <c>cost_to_move_down_usd</c>.

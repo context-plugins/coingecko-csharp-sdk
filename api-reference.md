@@ -1,6 +1,8 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a credential that cannot be applied as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+
+Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
 > Source: [CoinGeckoClient](src/CoinGecko/CoinGeckoClient.cs)
 
@@ -9,7 +11,7 @@ Every operation below is shown in its throwing form. On an error status it throw
 > Source: [Coins](src/CoinGecko/Api/Coins.cs)
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Category1&gt;&gt; CoinsCategories(CoinsCategoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;CategoryCoinsCategories&gt;&gt; CoinsCategories(CoinsCategoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -33,7 +35,7 @@ To query all the coins categories with market data (market cap, volume, etc.) on
 try
 {
     var response = await client.Coins.CoinsCategories(new CoinsCategoriesRequest());
-    // TODO: Handle 'response' of type IReadOnlyList<Category1>
+    // TODO: Handle 'response' of type IReadOnlyList<CategoryCoinsCategories>
 }
 catch (ApiException<RawError> ex)
 {
@@ -59,7 +61,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Category1](src/CoinGecko/Models/Category1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[CategoryCoinsCategories](src/CoinGecko/Models/CategoryCoinsCategories.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -150,8 +152,8 @@ try
 {
     var response = await client.Coins.CoinsContractAddress(new CoinsContractAddressRequest
     {
-        Id = "some example string",
-        ContractAddress = "some example string",
+        Id = "ethereum",
+        ContractAddress = "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
     });
     // TODO: Handle 'response' of type CoinsContractAddress
 }
@@ -278,11 +280,7 @@ To query the historical data (price, market cap, 24hrs volume, etc.) at a given 
 ```csharp
 try
 {
-    var response = await client.Coins.CoinsIdHistory(new CoinsIdHistoryRequest
-    {
-        Id = "some example string",
-        Date = "some example string",
-    });
+    var response = await client.Coins.CoinsIdHistory(new CoinsIdHistoryRequest { Id = "bitcoin", Date = "30-12-2025" });
     // TODO: Handle 'response' of type CoinsIdHistory
 }
 catch (ApiException<RawError> ex)
@@ -347,9 +345,9 @@ try
 {
     var response = await client.Coins.CoinsIdMarketChart(new CoinsIdMarketChartRequest
     {
-        Id = "some example string",
-        VsCurrency = "some example string",
-        Days = "some example string",
+        Id = "bitcoin",
+        VsCurrency = "usd",
+        Days = "1",
     });
     // TODO: Handle 'response' of type CoinsMarketChart
 }
@@ -415,10 +413,10 @@ try
 {
     var response = await client.Coins.CoinsIdMarketChartRange(new CoinsIdMarketChartRangeRequest
     {
-        Id = "some example string",
-        VsCurrency = "some example string",
-        From = 1,
-        To = 1,
+        Id = "bitcoin",
+        VsCurrency = "usd",
+        From = 1767024000,
+        To = 1777564800,
     });
     // TODO: Handle 'response' of type CoinsMarketChart
 }
@@ -484,8 +482,8 @@ try
 {
     var response = await client.Coins.CoinsIdOhlc(new CoinsIdOhlcRequest
     {
-        Id = "some example string",
-        VsCurrency = "some example string",
+        Id = "bitcoin",
+        VsCurrency = "usd",
         Days = Days._1,
     });
     // TODO: Handle 'response' of type IReadOnlyList<IReadOnlyList<double>>
@@ -550,7 +548,7 @@ To query the coin tickers on both centralized exchange (CEX) and decentralized e
 ```csharp
 try
 {
-    var response = await client.Coins.CoinsIdTickers(new CoinsIdTickersRequest { Id = "some example string" });
+    var response = await client.Coins.CoinsIdTickers(new CoinsIdTickersRequest { Id = "bitcoin" });
     // TODO: Handle 'response' of type CoinsIdTickers
 }
 catch (ApiException<RawError> ex)
@@ -676,7 +674,7 @@ To query all the supported coins with price, market cap, volume and market relat
 ```csharp
 try
 {
-    var response = await client.Coins.CoinsMarkets(new CoinsMarketsRequest { VsCurrency = "some example string" });
+    var response = await client.Coins.CoinsMarkets(new CoinsMarketsRequest { VsCurrency = "usd" });
     // TODO: Handle 'response' of type IReadOnlyList<CoinsMarket>
 }
 catch (ApiException<RawError> ex)
@@ -741,10 +739,10 @@ try
 {
     var response = await client.Coins.ContractAddressMarketChart(new ContractAddressMarketChartRequest
     {
-        Id = "some example string",
-        ContractAddress = "some example string",
-        VsCurrency = "some example string",
-        Days = "some example string",
+        Id = "ethereum",
+        ContractAddress = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        VsCurrency = "usd",
+        Days = "1",
     });
     // TODO: Handle 'response' of type CoinsMarketChart
 }
@@ -810,11 +808,11 @@ try
 {
     var response = await client.Coins.ContractAddressMarketChartRange(new ContractAddressMarketChartRangeRequest
     {
-        Id = "some example string",
-        ContractAddress = "some example string",
-        VsCurrency = "some example string",
-        From = 1,
-        To = 1,
+        Id = "ethereum",
+        ContractAddress = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        VsCurrency = "usd",
+        From = 1767024000,
+        To = 1777564800,
     });
     // TODO: Handle 'response' of type CoinsMarketChart
 }
@@ -947,7 +945,7 @@ try
 {
     var response = await client.Derivatives.DerivativesExchangesId(new DerivativesExchangesIdRequest
     {
-        Id = "some example string",
+        Id = "binance_futures",
     });
     // TODO: Handle 'response' of type DerivativesExchangesId
 }
@@ -1124,7 +1122,7 @@ try
     var response = await client.Entities.CompaniesPublicTreasury(new CompaniesPublicTreasuryRequest
     {
         Entity = Entity.Companies,
-        CoinId = "some example string",
+        CoinId = "bitcoin",
     });
     // TODO: Handle 'response' of type PublicTreasury
 }
@@ -1285,7 +1283,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;IReadOnlyList&lt;Exchange1&gt;&gt; ExchangesInvoke(ExchangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyList&lt;ExchangeExchanges&gt;&gt; ExchangesInvoke(ExchangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1309,7 +1307,7 @@ To query all the supported exchanges with exchanges' data (ID, name, country, et
 try
 {
     var response = await client.Exchanges.ExchangesInvoke(new ExchangesRequest());
-    // TODO: Handle 'response' of type IReadOnlyList<Exchange1>
+    // TODO: Handle 'response' of type IReadOnlyList<ExchangeExchanges>
 }
 catch (ApiException<RawError> ex)
 {
@@ -1335,7 +1333,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>IReadOnlyList&lt;[Exchange1](src/CoinGecko/Models/Exchange1.cs)&gt;</code>
+**OnSuccess**: <code>IReadOnlyList&lt;[ExchangeExchanges](src/CoinGecko/Models/ExchangeExchanges.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -1371,7 +1369,7 @@ To query exchange's data (name, year established, country, etc.), exchange volum
 ```csharp
 try
 {
-    var response = await client.Exchanges.ExchangesId(new ExchangesIdRequest { Id = "some example string" });
+    var response = await client.Exchanges.ExchangesId(new ExchangesIdRequest { Id = "binance" });
     // TODO: Handle 'response' of type ExchangesId
 }
 catch (ApiException<RawError> ex)
@@ -1434,10 +1432,7 @@ To query exchange's tickers based on exchange's ID
 ```csharp
 try
 {
-    var response = await client.Exchanges.ExchangesIdTickers(new ExchangesIdTickersRequest
-    {
-        Id = "some example string",
-    });
+    var response = await client.Exchanges.ExchangesIdTickers(new ExchangesIdTickersRequest { Id = "binance" });
     // TODO: Handle 'response' of type CoinsIdTickers
 }
 catch (ApiException<RawError> ex)
@@ -1502,7 +1497,7 @@ try
 {
     var response = await client.Exchanges.ExchangesIdVolumeChart(new ExchangesIdVolumeChartRequest
     {
-        Id = "some example string",
+        Id = "binance",
         Days = Days._1,
     });
     // TODO: Handle 'response' of type IReadOnlyList<IReadOnlyList<ExchangeVolumeChart>>
@@ -1860,7 +1855,7 @@ To get full list of tokens of a blockchain network (asset platform) that is supp
 ```csharp
 try
 {
-    var response = await client.Misc.TokenLists(new TokenListsRequest { AssetPlatformId = "some example string" });
+    var response = await client.Misc.TokenLists(new TokenListsRequest { AssetPlatformId = "ethereum" });
     // TODO: Handle 'response' of type TokenLists
 }
 catch (ApiException<RawError> ex)
@@ -1929,8 +1924,8 @@ try
 {
     var response = await client.Nfts.NftsContractAddress(new NftsContractAddressRequest
     {
-        AssetPlatformId = "some example string",
-        ContractAddress = "some example string",
+        AssetPlatformId = "ethereum",
+        ContractAddress = "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8",
     });
     // TODO: Handle 'response' of type NftData
 }
@@ -1994,7 +1989,7 @@ To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT
 ```csharp
 try
 {
-    var response = await client.Nfts.NftsId(new NftsIdRequest { Id = "some example string" });
+    var response = await client.Nfts.NftsId(new NftsIdRequest { Id = "pudgy-penguins" });
     // TODO: Handle 'response' of type NftData
 }
 catch (ApiException<RawError> ex)
@@ -2124,7 +2119,7 @@ To query all the supported decentralized exchanges (DEXs) based on the provided 
 ```csharp
 try
 {
-    var response = await client.Onchain.DexesList(new DexesListRequest { Network = "some example string" });
+    var response = await client.Onchain.DexesList(new DexesListRequest { Network = "eth" });
     // TODO: Handle 'response' of type DexesList
 }
 catch (ApiException<RawError> ex)
@@ -2250,10 +2245,7 @@ To query all the latest pools based on the provided network
 ```csharp
 try
 {
-    var response = await client.Onchain.LatestPoolsNetwork(new LatestPoolsNetworkRequest
-    {
-        Network = "some example string",
-    });
+    var response = await client.Onchain.LatestPoolsNetwork(new LatestPoolsNetworkRequest { Network = "eth" });
     // TODO: Handle 'response' of type Pool
 }
 catch (ApiException<RawError> ex)
@@ -2381,8 +2373,8 @@ try
 {
     var response = await client.Onchain.OnchainSimplePrice(new OnchainSimplePriceRequest
     {
-        Network = "some example string",
-        Addresses = "some example string",
+        Network = "eth",
+        Addresses = "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
     });
     // TODO: Handle 'response' of type OnchainSimplePrice
 }
@@ -2448,8 +2440,8 @@ try
 {
     var response = await client.Onchain.PoolAddress(new PoolAddressRequest
     {
-        Network = "some example string",
-        Address = "some example string",
+        Network = "eth",
+        Address = "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
     });
     // TODO: Handle 'response' of type PoolAddressData
 }
@@ -2515,8 +2507,8 @@ try
 {
     var response = await client.Onchain.PoolOhlcvContractAddress(new PoolOhlcvContractAddressRequest
     {
-        Network = "some example string",
-        PoolAddress = "some example string",
+        Network = "eth",
+        PoolAddress = "0x06da0fd433c1a5d7a4faa01111c044910a184553",
         Timeframe = Timeframe.Day,
     });
     // TODO: Handle 'response' of type Ohlcv
@@ -2583,8 +2575,8 @@ try
 {
     var response = await client.Onchain.PoolTokenInfoContractAddress(new PoolTokenInfoContractAddressRequest
     {
-        Network = "some example string",
-        PoolAddress = "some example string",
+        Network = "solana",
+        PoolAddress = "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt",
     });
     // TODO: Handle 'response' of type PoolTokensInfo
 }
@@ -2650,8 +2642,8 @@ try
 {
     var response = await client.Onchain.PoolTradesContractAddress(new PoolTradesContractAddressRequest
     {
-        Network = "some example string",
-        PoolAddress = "some example string",
+        Network = "eth",
+        PoolAddress = "0x06da0fd433c1a5d7a4faa01111c044910a184553",
     });
     // TODO: Handle 'response' of type Trades
 }
@@ -2717,8 +2709,8 @@ try
 {
     var response = await client.Onchain.PoolsAddresses(new PoolsAddressesRequest
     {
-        Network = "some example string",
-        Addresses = "some example string",
+        Network = "eth",
+        Addresses = "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
     });
     // TODO: Handle 'response' of type MultiPoolAddressData
 }
@@ -2847,8 +2839,8 @@ try
 {
     var response = await client.Onchain.TokenDataContractAddress(new TokenDataContractAddressRequest
     {
-        Network = "some example string",
-        Address = "some example string",
+        Network = "eth",
+        Address = "0xdac17f958d2ee523a2206206994597c13d831ec7",
     });
     // TODO: Handle 'response' of type TokenData
 }
@@ -2914,8 +2906,8 @@ try
 {
     var response = await client.Onchain.TokenInfoContractAddress(new TokenInfoContractAddressRequest
     {
-        Network = "some example string",
-        Address = "some example string",
+        Network = "solana",
+        Address = "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
     });
     // TODO: Handle 'response' of type TokenInfo
 }
@@ -2981,8 +2973,8 @@ try
 {
     var response = await client.Onchain.TokensDataContractAddresses(new TokensDataContractAddressesRequest
     {
-        Network = "some example string",
-        Addresses = "some example string",
+        Network = "solana",
+        Addresses = "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN,2g4LS3y2myPe6vj9wTvoBE1wKqxvhnZPoZA9QU9upump",
     });
     // TODO: Handle 'response' of type MultiTokenData
 }
@@ -3111,8 +3103,8 @@ try
 {
     var response = await client.Onchain.TopPoolsContractAddress(new TopPoolsContractAddressRequest
     {
-        Network = "some example string",
-        TokenAddress = "some example string",
+        Network = "eth",
+        TokenAddress = "0xdac17f958d2ee523a2206206994597c13d831ec7",
     });
     // TODO: Handle 'response' of type Pool
 }
@@ -3176,11 +3168,7 @@ To query all the top pools based on the provided network and decentralized excha
 ```csharp
 try
 {
-    var response = await client.Onchain.TopPoolsDex(new TopPoolsDexRequest
-    {
-        Network = "some example string",
-        Dex = "some example string",
-    });
+    var response = await client.Onchain.TopPoolsDex(new TopPoolsDexRequest { Network = "eth", Dex = "sushiswap" });
     // TODO: Handle 'response' of type Pool
 }
 catch (ApiException<RawError> ex)
@@ -3243,7 +3231,7 @@ To query all the top pools based on the provided network
 ```csharp
 try
 {
-    var response = await client.Onchain.TopPoolsNetwork(new TopPoolsNetworkRequest { Network = "some example string" });
+    var response = await client.Onchain.TopPoolsNetwork(new TopPoolsNetworkRequest { Network = "eth" });
     // TODO: Handle 'response' of type Pool
 }
 catch (ApiException<RawError> ex)
@@ -3369,10 +3357,7 @@ To query the trending pools based on the provided network
 ```csharp
 try
 {
-    var response = await client.Onchain.TrendingPoolsNetwork(new TrendingPoolsNetworkRequest
-    {
-        Network = "some example string",
-    });
+    var response = await client.Onchain.TrendingPoolsNetwork(new TrendingPoolsNetworkRequest { Network = "eth" });
     // TODO: Handle 'response' of type Pool
 }
 catch (ApiException<RawError> ex)
@@ -3441,7 +3426,7 @@ try
 {
     var response = await client.PublicTreasuryApi.PublicTreasuryEntity(new PublicTreasuryEntityRequest
     {
-        EntityId = "some example string",
+        EntityId = "strategy",
     });
     // TODO: Handle 'response' of type PublicTreasuryEntity
 }
@@ -3507,9 +3492,9 @@ try
 {
     var response = await client.PublicTreasuryApi.PublicTreasuryEntityChart(new PublicTreasuryEntityChartRequest
     {
-        EntityId = "some example string",
-        CoinId = "some example string",
-        Days = "some example string",
+        EntityId = "strategy",
+        CoinId = "bitcoin",
+        Days = "365",
     });
     // TODO: Handle 'response' of type PublicTreasuryEntityChart
 }
@@ -3574,7 +3559,7 @@ To query public companies' and governments' cryptocurrency transaction history b
 try
 {
     var response = await client.PublicTreasuryApi.PublicTreasuryTransactionHistory(
-        new PublicTreasuryTransactionHistoryRequest { EntityId = "some example string" });
+        new PublicTreasuryTransactionHistoryRequest { EntityId = "strategy" });
     // TODO: Handle 'response' of type PublicTreasuryTransactionHistory
 }
 catch (ApiException<RawError> ex)
@@ -3761,7 +3746,7 @@ To query the prices of one or more coins by using their unique Coin API IDs, sym
 ```csharp
 try
 {
-    var response = await client.Simple.SimplePrice(new SimplePriceRequest { VsCurrencies = "some example string" });
+    var response = await client.Simple.SimplePrice(new SimplePriceRequest { VsCurrencies = "usd" });
     // TODO: Handle 'response' of type IReadOnlyDictionary<string, SimplePrice>
 }
 catch (ApiException<RawError> ex)
@@ -3879,9 +3864,9 @@ try
 {
     var response = await client.Simple.SimpleTokenPrice(new SimpleTokenPriceRequest
     {
-        Id = "some example string",
-        ContractAddresses = "some example string",
-        VsCurrencies = "some example string",
+        Id = "ethereum",
+        ContractAddresses = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+        VsCurrencies = "usd",
     });
     // TODO: Handle 'response' of type IReadOnlyDictionary<string, SimplePrice>
 }

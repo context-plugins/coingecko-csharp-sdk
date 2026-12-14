@@ -21,5 +21,5 @@ public sealed record PoolTokenInfoContractAddressRequest
     /// <summary>
     /// Attributes to include.
     /// </summary>
-    public Include2? Include { get; init; }
+    public IncludePoolTokenInfoContractAddress? Include { get; init; }
 }

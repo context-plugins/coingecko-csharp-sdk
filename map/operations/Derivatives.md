@@ -17,7 +17,7 @@ Accessor: `client.Derivatives` · Source: `src/CoinGecko/Api/Derivatives.cs` · 
 | Type | Source |
 | --- | --- |
 | `DerivativesExchangesRequest` | `src/CoinGecko/Requests/Derivatives/DerivativesExchangesRequest.cs` |
-| `Order4` | `src/CoinGecko/Models/Enums/Order4.cs` |
+| `OrderDerivativesExchanges` | `src/CoinGecko/Models/Enums/OrderDerivativesExchanges.cs` |
 | `DerivativesExchange` | `src/CoinGecko/Models/DerivativesExchange.cs` |
 
 ### DerivativesExchangesId

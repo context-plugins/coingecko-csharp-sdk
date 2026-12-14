@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using CoinGecko.Core.Models;
 
@@ -9,7 +10,11 @@ public record AssetPlatform
     /// Asset platform ID
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Chainlist's chain ID
@@ -21,13 +26,21 @@ public record AssetPlatform
     /// Chain name
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Chain shortname
     /// </summary>
     [JsonPropertyName("shortname")]
-    public required string Shortname { get; init; }
+    public required string Shortname
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Chain native coin ID
@@ -39,7 +52,11 @@ public record AssetPlatform
     /// Asset platform image URLs
     /// </summary>
     [JsonPropertyName("image")]
-    public required Image3 Image { get; init; }
+    public required ImageAssetPlatform Image
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

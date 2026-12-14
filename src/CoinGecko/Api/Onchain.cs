@@ -33,7 +33,7 @@ public sealed class Onchain
     /// DEXs List by Network
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="DexesList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -52,7 +52,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<DexesList>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -60,7 +60,7 @@ public sealed class Onchain
     /// New Pools List
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Pool"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -83,7 +83,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<Pool>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -91,7 +91,7 @@ public sealed class Onchain
     /// New Pools by Network
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Pool"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -114,7 +114,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<Pool>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -122,7 +122,7 @@ public sealed class Onchain
     /// Networks List
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="NetworksList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -141,7 +141,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<NetworksList>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -149,7 +149,7 @@ public sealed class Onchain
     /// Token Price by Token Addresses
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="OnchainSimplePrice"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -175,7 +175,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<OnchainSimplePrice>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -183,7 +183,7 @@ public sealed class Onchain
     /// Specific Pool Data by Pool Address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PoolAddressData"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -206,7 +206,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<PoolAddressData>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -214,7 +214,7 @@ public sealed class Onchain
     /// Pool OHLCV Chart by Pool Address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Ohlcv"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -244,7 +244,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<Ohlcv>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -252,7 +252,7 @@ public sealed class Onchain
     /// Pool Tokens Info by Pool Address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PoolTokensInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -271,7 +271,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<PoolTokensInfo>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -279,7 +279,7 @@ public sealed class Onchain
     /// Past 24 Hour Trades by Pool Address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Trades"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -301,7 +301,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<Trades>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -309,7 +309,7 @@ public sealed class Onchain
     /// Multiple Pools Data by Pool Addresses
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="MultiPoolAddressData"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -332,7 +332,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<MultiPoolAddressData>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -340,7 +340,7 @@ public sealed class Onchain
     /// Search Pools &amp; Tokens
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PoolSearch"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -364,7 +364,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<PoolSearch>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -372,7 +372,7 @@ public sealed class Onchain
     /// Token Data by Token Address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="TokenData"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -395,7 +395,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<TokenData>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -403,7 +403,7 @@ public sealed class Onchain
     /// Token Info by Token Address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="TokenInfo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -422,7 +422,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<TokenInfo>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -430,7 +430,7 @@ public sealed class Onchain
     /// Tokens Data by Token Addresses
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="MultiTokenData"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -453,7 +453,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<MultiTokenData>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -461,7 +461,7 @@ public sealed class Onchain
     /// Most Recently Updated Tokens List
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="TokenInfoRecentlyUpdated"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -480,7 +480,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<TokenInfoRecentlyUpdated>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -488,7 +488,7 @@ public sealed class Onchain
     /// Top Pools by Token Address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Pool"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -513,7 +513,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<Pool>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -521,7 +521,7 @@ public sealed class Onchain
     /// Top Pools by DEX
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Pool"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -545,7 +545,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<Pool>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -553,7 +553,7 @@ public sealed class Onchain
     /// Top Pools by Network
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Pool"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -577,7 +577,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<Pool>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -585,7 +585,7 @@ public sealed class Onchain
     /// Trending Pools List
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Pool"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -609,7 +609,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<Pool>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 
@@ -617,7 +617,7 @@ public sealed class Onchain
     /// Trending Pools by Network
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Pool"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -641,7 +641,7 @@ public sealed class Onchain
             EmptyBody.Instance,
             JsonResponse.Create<Pool>(),
             RawErrorResponse.Instance,
-            [new AuthSchemeAny(_auth.HeaderAuth, _auth.QueryAuth)],
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
             requestOptions,
             cancellationToken);
 }

@@ -35,5 +35,5 @@ public sealed record CompaniesPublicTreasuryRequest
     /// Sort order for results.
     /// Default: <c>total_holdings_usd_desc</c>
     /// </summary>
-    public Order5? Order { get; init; }
+    public OrderCompaniesPublicTreasury? Order { get; init; }
 }

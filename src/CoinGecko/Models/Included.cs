@@ -15,7 +15,7 @@ public record Included
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("attributes")]
-    public Attributes1? Attributes { get; init; }
+    public AttributesIncluded? Attributes { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

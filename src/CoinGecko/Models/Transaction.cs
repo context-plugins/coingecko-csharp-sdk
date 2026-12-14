@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using CoinGecko.Core.Models;
 using CoinGecko.Models.Enums;
@@ -16,19 +17,31 @@ public record Transaction
     /// Source document URL
     /// </summary>
     [JsonPropertyName("source_url")]
-    public required string SourceUrl { get; init; }
+    public required string SourceUrl
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Coin ID
     /// </summary>
     [JsonPropertyName("coin_id")]
-    public required string CoinId { get; init; }
+    public required string CoinId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Transaction type
     /// </summary>
     [JsonPropertyName("type")]
-    public required TypeEnum Type { get; init; }
+    public required TypeEnum Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Net change in holdings after the transaction

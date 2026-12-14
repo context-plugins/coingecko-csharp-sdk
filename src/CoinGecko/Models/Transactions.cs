@@ -10,15 +10,15 @@ public record Transactions
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("m5")]
-    public M5? M5 { get; init; }
+    public M5Transactions? M5 { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("m15")]
-    public M5? M15 { get; init; }
+    public M5Transactions? M15 { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("m30")]
-    public M5? M30 { get; init; }
+    public M5Transactions? M30 { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("h1")]

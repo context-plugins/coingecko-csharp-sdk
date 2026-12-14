@@ -34,7 +34,7 @@ public record Project
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("image")]
-    public Image4? Image { get; init; }
+    public ImageProject? Image { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

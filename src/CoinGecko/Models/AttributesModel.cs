@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using CoinGecko.Core.Models;
 
@@ -9,13 +10,21 @@ public record AttributesModel
     /// Base token price in USD
     /// </summary>
     [JsonPropertyName("base_token_price_usd")]
-    public required string BaseTokenPriceUsd { get; init; }
+    public required string BaseTokenPriceUsd
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Base token price in native currency
     /// </summary>
     [JsonPropertyName("base_token_price_native_currency")]
-    public required string BaseTokenPriceNativeCurrency { get; init; }
+    public required string BaseTokenPriceNativeCurrency
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Base token balance in pool
@@ -35,13 +44,21 @@ public record AttributesModel
     /// Quote token price in USD
     /// </summary>
     [JsonPropertyName("quote_token_price_usd")]
-    public required string QuoteTokenPriceUsd { get; init; }
+    public required string QuoteTokenPriceUsd
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Quote token price in native currency
     /// </summary>
     [JsonPropertyName("quote_token_price_native_currency")]
-    public required string QuoteTokenPriceNativeCurrency { get; init; }
+    public required string QuoteTokenPriceNativeCurrency
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Quote token balance in pool
@@ -61,43 +78,71 @@ public record AttributesModel
     /// Base token price in quote token
     /// </summary>
     [JsonPropertyName("base_token_price_quote_token")]
-    public required string BaseTokenPriceQuoteToken { get; init; }
+    public required string BaseTokenPriceQuoteToken
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Quote token price in base token
     /// </summary>
     [JsonPropertyName("quote_token_price_base_token")]
-    public required string QuoteTokenPriceBaseToken { get; init; }
+    public required string QuoteTokenPriceBaseToken
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Pool contract address
     /// </summary>
     [JsonPropertyName("address")]
-    public required string Address { get; init; }
+    public required string Address
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Pool name with fee tier
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Pool name without fee tier
     /// </summary>
     [JsonPropertyName("pool_name")]
-    public required string PoolName { get; init; }
+    public required string PoolName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Pool fee percentage
     /// </summary>
     [JsonPropertyName("pool_fee_percentage")]
-    public required string PoolFeePercentage { get; init; }
+    public required string PoolFeePercentage
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Pool creation timestamp
     /// </summary>
     [JsonPropertyName("pool_created_at")]
-    public required string PoolCreatedAt { get; init; }
+    public required string PoolCreatedAt
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Fully diluted valuation in USD
@@ -115,19 +160,31 @@ public record AttributesModel
     /// Price change percentage over various timeframes
     /// </summary>
     [JsonPropertyName("price_change_percentage")]
-    public required PriceChangePercentage PriceChangePercentage { get; init; }
+    public required PriceChangePercentage PriceChangePercentage
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Transaction counts over various timeframes
     /// </summary>
     [JsonPropertyName("transactions")]
-    public required Transactions Transactions { get; init; }
+    public required Transactions Transactions
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Volume in USD over various timeframes
     /// </summary>
     [JsonPropertyName("volume_usd")]
-    public required VolumeUsd VolumeUsd { get; init; }
+    public required VolumeUsd VolumeUsd
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Net buy volume in USD over various timeframes
@@ -154,13 +211,21 @@ public record AttributesModel
     /// Total reserve in USD
     /// </summary>
     [JsonPropertyName("reserve_in_usd")]
-    public required string ReserveInUsd { get; init; }
+    public required string ReserveInUsd
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Locked liquidity percentage
     /// </summary>
     [JsonPropertyName("locked_liquidity_percentage")]
-    public required string LockedLiquidityPercentage { get; init; }
+    public required string LockedLiquidityPercentage
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -5,7 +5,7 @@ using CoinGecko.Core.Enum;
 namespace CoinGecko.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Locale>))]
-public sealed record Locale : OpenStringEnum<Locale>
+public sealed class Locale : OpenStringEnum<Locale>
 {
     private Locale(string value) : base(value)
     {

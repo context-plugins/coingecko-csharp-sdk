@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using CoinGecko.Core.Models;
 
@@ -9,7 +10,11 @@ public record Item
     /// Coin ID
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Coin internal ID
@@ -21,13 +26,21 @@ public record Item
     /// Coin name
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Coin symbol
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Coin market cap rank
@@ -39,25 +52,41 @@ public record Item
     /// Coin thumb image URL
     /// </summary>
     [JsonPropertyName("thumb")]
-    public required string Thumb { get; init; }
+    public required string Thumb
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Coin small image URL
     /// </summary>
     [JsonPropertyName("small")]
-    public required string Small { get; init; }
+    public required string Small
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Coin large image URL
     /// </summary>
     [JsonPropertyName("large")]
-    public required string Large { get; init; }
+    public required string Large
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Coin web slug
     /// </summary>
     [JsonPropertyName("slug")]
-    public required string Slug { get; init; }
+    public required string Slug
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Coin price in BTC
@@ -72,7 +101,11 @@ public record Item
     public required int Score { get; init; }
 
     [JsonPropertyName("data")]
-    public required Data2 Data { get; init; }
+    public required DataItem Data
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

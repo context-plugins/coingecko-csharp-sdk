@@ -5,7 +5,7 @@ using CoinGecko.Core.Enum;
 namespace CoinGecko.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Days>))]
-public sealed record Days : OpenStringEnum<Days>
+public sealed class Days : OpenStringEnum<Days>
 {
     private Days(string value) : base(value)
     {

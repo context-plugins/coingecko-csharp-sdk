@@ -11,7 +11,7 @@ public sealed record DerivativesExchangesRequest
     /// Sort order of responses.
     /// Default: <c>open_interest_btc_desc</c>
     /// </summary>
-    public Order4? Order { get; init; }
+    public OrderDerivativesExchanges? Order { get; init; }
 
     /// <summary>
     /// Total results per page.

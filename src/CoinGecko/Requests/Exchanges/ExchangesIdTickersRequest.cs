@@ -40,7 +40,7 @@ public sealed record ExchangesIdTickersRequest
     /// Sort the order of responses.
     /// Default: <c>trust_score_desc</c>
     /// </summary>
-    public Order3? Order { get; init; }
+    public OrderExchangesIdTickers? Order { get; init; }
 
     /// <summary>
     /// Set to <c>symbol</c> to display DEX pair base and target as symbols.

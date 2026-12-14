@@ -5,7 +5,7 @@ using CoinGecko.Core.Enum;
 namespace CoinGecko.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<IncludeTokens>))]
-public sealed record IncludeTokens : OpenStringEnum<IncludeTokens>
+public sealed class IncludeTokens : OpenStringEnum<IncludeTokens>
 {
     private IncludeTokens(string value) : base(value)
     {

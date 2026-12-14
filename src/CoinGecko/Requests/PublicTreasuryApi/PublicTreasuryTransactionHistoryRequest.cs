@@ -30,7 +30,7 @@ public sealed record PublicTreasuryTransactionHistoryRequest
     /// Sort order of transactions.
     /// Default: <c>date_desc</c>
     /// </summary>
-    public Order6? Order { get; init; }
+    public OrderPublicTreasuryTransactionHistory? Order { get; init; }
 
     /// <summary>
     /// Filter transactions by coin IDs, comma-separated if querying more than 1 coin.

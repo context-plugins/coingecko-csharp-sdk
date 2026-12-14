@@ -41,6 +41,6 @@ Accessor: `client.Nfts` · Source: `src/CoinGecko/Api/Nfts.cs` · 3 operations
 | Type | Source |
 | --- | --- |
 | `NftsListRequest` | `src/CoinGecko/Requests/Nfts/NftsListRequest.cs` |
-| `Order7` | `src/CoinGecko/Models/Enums/Order7.cs` |
+| `OrderNftsList` | `src/CoinGecko/Models/Enums/OrderNftsList.cs` |
 | `NfTsList` | `src/CoinGecko/Models/NfTsList.cs` |
 

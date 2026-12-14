@@ -10,7 +10,7 @@ public sealed record NftsListRequest
     /// <summary>
     /// Sort order of responses.
     /// </summary>
-    public Order7? Order { get; init; }
+    public OrderNftsList? Order { get; init; }
 
     /// <summary>
     /// Total results per page.

@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using CoinGecko.Core.Models;
 
@@ -9,25 +10,41 @@ public record DerivativesTicker
     /// Derivative market name
     /// </summary>
     [JsonPropertyName("market")]
-    public required string Market { get; init; }
+    public required string Market
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Derivative ticker symbol
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Derivative underlying asset
     /// </summary>
     [JsonPropertyName("index_id")]
-    public required string IndexId { get; init; }
+    public required string IndexId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Derivative ticker price
     /// </summary>
     [JsonPropertyName("price")]
-    public required string Price { get; init; }
+    public required string Price
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Derivative ticker price percentage change in 24 hours
@@ -39,7 +56,11 @@ public record DerivativesTicker
     /// Derivative contract type
     /// </summary>
     [JsonPropertyName("contract_type")]
-    public required string ContractType { get; init; }
+    public required string ContractType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Derivative underlying asset price

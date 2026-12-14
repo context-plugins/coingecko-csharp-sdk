@@ -5,7 +5,7 @@ using CoinGecko.Core.Enum;
 namespace CoinGecko.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Timeframe>))]
-public sealed record Timeframe : OpenStringEnum<Timeframe>
+public sealed class Timeframe : OpenStringEnum<Timeframe>
 {
     private Timeframe(string value) : base(value)
     {

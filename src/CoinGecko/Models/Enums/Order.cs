@@ -5,7 +5,7 @@ using CoinGecko.Core.Enum;
 namespace CoinGecko.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Order>))]
-public sealed record Order : OpenStringEnum<Order>
+public sealed class Order : OpenStringEnum<Order>
 {
     private Order(string value) : base(value)
     {

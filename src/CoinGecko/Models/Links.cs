@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using CoinGecko.Core.Extensions;
 using CoinGecko.Core.Models;
 
 namespace CoinGecko.Models;
@@ -102,4 +104,50 @@ public record Links
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Links? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Homepage.ValueEquals(other.Homepage)
+            && Whitepaper.ValueEquals(other.Whitepaper)
+            && BlockchainSite.ValueEquals(other.BlockchainSite)
+            && OfficialForumUrl.ValueEquals(other.OfficialForumUrl)
+            && ChatUrl.ValueEquals(other.ChatUrl)
+            && AnnouncementUrl.ValueEquals(other.AnnouncementUrl)
+            && SnapshotUrl.ValueEquals(other.SnapshotUrl)
+            && TwitterScreenName.ValueEquals(other.TwitterScreenName)
+            && FacebookUsername.ValueEquals(other.FacebookUsername)
+            && BitcointalkThreadIdentifier.ValueEquals(other.BitcointalkThreadIdentifier)
+            && TelegramChannelIdentifier.ValueEquals(other.TelegramChannelIdentifier)
+            && SubredditUrl.ValueEquals(other.SubredditUrl)
+            && ReposUrl.ValueEquals(other.ReposUrl)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Homepage);
+        hash.AddValue(Whitepaper);
+        hash.AddValue(BlockchainSite);
+        hash.AddValue(OfficialForumUrl);
+        hash.AddValue(ChatUrl);
+        hash.AddValue(AnnouncementUrl);
+        hash.AddValue(SnapshotUrl);
+        hash.AddValue(TwitterScreenName);
+        hash.AddValue(FacebookUsername);
+        hash.AddValue(BitcointalkThreadIdentifier);
+        hash.AddValue(TelegramChannelIdentifier);
+        hash.AddValue(SubredditUrl);
+        hash.AddValue(ReposUrl);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

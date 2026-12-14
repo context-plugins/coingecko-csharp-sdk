@@ -5,7 +5,7 @@ using CoinGecko.Core.Enum;
 namespace CoinGecko.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<DexPairFormat>))]
-public sealed record DexPairFormat : OpenStringEnum<DexPairFormat>
+public sealed class DexPairFormat : OpenStringEnum<DexPairFormat>
 {
     private DexPairFormat(string value) : base(value)
     {

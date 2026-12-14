@@ -40,7 +40,7 @@ public sealed record TopPoolsContractAddressRequest
     /// Sort the pools by field.
     /// Default: <c>h24_volume_usd_liquidity_desc</c>
     /// </summary>
-    public Sort2? Sort { get; init; }
+    public SortTopPoolsContractAddress? Sort { get; init; }
 
     /// <summary>
     /// Include GeckoTerminal community data (sentiment votes, suspicious reports).

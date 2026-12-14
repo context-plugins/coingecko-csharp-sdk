@@ -11,5 +11,5 @@ public sealed record CoinsCategoriesRequest
     /// Sort results by field.
     /// Default: <c>market_cap_desc</c>
     /// </summary>
-    public Order2? Order { get; init; }
+    public OrderCoinsCategories? Order { get; init; }
 }

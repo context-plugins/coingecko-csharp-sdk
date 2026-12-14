@@ -43,6 +43,6 @@ Accessor: `client.PublicTreasuryApi` · Source: `src/CoinGecko/Api/PublicTreasur
 | Type | Source |
 | --- | --- |
 | `PublicTreasuryTransactionHistoryRequest` | `src/CoinGecko/Requests/PublicTreasuryApi/PublicTreasuryTransactionHistoryRequest.cs` |
-| `Order6` | `src/CoinGecko/Models/Enums/Order6.cs` |
+| `OrderPublicTreasuryTransactionHistory` | `src/CoinGecko/Models/Enums/OrderPublicTreasuryTransactionHistory.cs` |
 | `PublicTreasuryTransactionHistory` | `src/CoinGecko/Models/PublicTreasuryTransactionHistory.cs` |
 

@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using CoinGecko.Core.Models;
 
@@ -9,13 +10,21 @@ public record DerivativesExchange
     /// Derivatives exchange name
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Derivatives exchange ID
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Derivatives exchange open interest in BTC
@@ -27,7 +36,11 @@ public record DerivativesExchange
     /// Derivatives exchange trade volume in BTC in 24 hours
     /// </summary>
     [JsonPropertyName("trade_volume_24h_btc")]
-    public required string TradeVolume24HBtc { get; init; }
+    public required string TradeVolume24HBtc
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Number of perpetual pairs in the derivatives exchange
@@ -45,7 +58,11 @@ public record DerivativesExchange
     /// Derivatives exchange image URL
     /// </summary>
     [JsonPropertyName("image")]
-    public required string Image { get; init; }
+    public required string Image
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Derivatives exchange established year
@@ -63,13 +80,21 @@ public record DerivativesExchange
     /// Derivatives exchange description
     /// </summary>
     [JsonPropertyName("description")]
-    public required string Description { get; init; }
+    public required string Description
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Derivatives exchange website URL
     /// </summary>
     [JsonPropertyName("url")]
-    public required string Url { get; init; }
+    public required string Url
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

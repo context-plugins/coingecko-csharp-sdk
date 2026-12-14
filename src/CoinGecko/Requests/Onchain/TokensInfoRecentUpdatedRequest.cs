@@ -10,7 +10,7 @@ public sealed record TokensInfoRecentUpdatedRequest
     /// <summary>
     /// Attributes for related resources to include.
     /// </summary>
-    public Include3? Include { get; init; }
+    public IncludeTokensInfoRecentUpdated? Include { get; init; }
 
     /// <summary>
     /// Filter tokens by provided network.

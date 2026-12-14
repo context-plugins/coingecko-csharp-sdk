@@ -11,14 +11,14 @@ Accessor: `client.Coins` · Source: `src/CoinGecko/Api/Coins.cs` · 13 operation
 - **Auth**: `options.HeaderAuth` OR `options.QueryAuth`
 - **Signature**: `CoinsCategories(CoinsCategoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `order` ← `Order`
-- **Returns**: `IReadOnlyList<Category1>`
+- **Returns**: `IReadOnlyList<CategoryCoinsCategories>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
 | --- | --- |
 | `CoinsCategoriesRequest` | `src/CoinGecko/Requests/Coins/CoinsCategoriesRequest.cs` |
-| `Order2` | `src/CoinGecko/Models/Enums/Order2.cs` |
-| `Category1` | `src/CoinGecko/Models/Category1.cs` |
+| `OrderCoinsCategories` | `src/CoinGecko/Models/Enums/OrderCoinsCategories.cs` |
+| `CategoryCoinsCategories` | `src/CoinGecko/Models/CategoryCoinsCategories.cs` |
 
 ### CoinsCategoriesList
 
@@ -124,7 +124,7 @@ Accessor: `client.Coins` · Source: `src/CoinGecko/Api/Coins.cs` · 13 operation
 | Type | Source |
 | --- | --- |
 | `CoinsIdTickersRequest` | `src/CoinGecko/Requests/Coins/CoinsIdTickersRequest.cs` |
-| `Order1` | `src/CoinGecko/Models/Enums/Order1.cs` |
+| `OrderCoinsIdTickers` | `src/CoinGecko/Models/Enums/OrderCoinsIdTickers.cs` |
 | `DexPairFormat` | `src/CoinGecko/Models/Enums/DexPairFormat.cs` |
 | `CoinsIdTickers` | `src/CoinGecko/Models/CoinsIdTickers.cs` |
 
