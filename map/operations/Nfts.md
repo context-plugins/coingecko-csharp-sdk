@@ -11,6 +11,7 @@ Accessor: `client.Nfts` · Source: `src/CoinGecko/Api/Nfts.cs` · 3 operations
 - **Auth**: `options.HeaderAuth` OR `options.QueryAuth`
 - **Signature**: `NftsContractAddress(NftsContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `NftData`
+- **Result**: `Task<ApiResult<NftData, RawError>> NftsContractAddressAsResult(NftsContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -23,6 +24,7 @@ Accessor: `client.Nfts` · Source: `src/CoinGecko/Api/Nfts.cs` · 3 operations
 - **Auth**: `options.HeaderAuth` OR `options.QueryAuth`
 - **Signature**: `NftsId(NftsIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `NftData`
+- **Result**: `Task<ApiResult<NftData, RawError>> NftsIdAsResult(NftsIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -36,6 +38,7 @@ Accessor: `client.Nfts` · Source: `src/CoinGecko/Api/Nfts.cs` · 3 operations
 - **Signature**: `NftsList(NftsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `order` ← `Order`, `per_page` ← `PerPage`, `page` ← `Page`
 - **Returns**: `IReadOnlyList<NfTsList>`
+- **Result**: `Task<ApiResult<IReadOnlyList<NfTsList>, RawError>> NftsListAsResult(NftsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

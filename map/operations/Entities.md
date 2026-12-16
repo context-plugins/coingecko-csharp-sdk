@@ -12,6 +12,7 @@ Accessor: `client.Entities` · Source: `src/CoinGecko/Api/Entities.cs` · 2 oper
 - **Signature**: `CompaniesPublicTreasury(CompaniesPublicTreasuryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `per_page` ← `PerPage`, `page` ← `Page`, `order` ← `Order`
 - **Returns**: `PublicTreasury`
+- **Result**: `Task<ApiResult<PublicTreasury, RawError>> CompaniesPublicTreasuryAsResult(CompaniesPublicTreasuryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -27,6 +28,7 @@ Accessor: `client.Entities` · Source: `src/CoinGecko/Api/Entities.cs` · 2 oper
 - **Signature**: `EntitiesList(EntitiesListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `entity_type` ← `EntityType`, `per_page` ← `PerPage`, `page` ← `Page`
 - **Returns**: `IReadOnlyList<EntitiesList>`
+- **Result**: `Task<ApiResult<IReadOnlyList<EntitiesList>, RawError>> EntitiesListAsResult(EntitiesListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

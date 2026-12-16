@@ -11,6 +11,7 @@ Accessor: `client.Exchanges` · Source: `src/CoinGecko/Api/Exchanges.cs` · 6 op
 - **Auth**: `options.HeaderAuth` OR `options.QueryAuth`
 - **Signature**: `ExchangeRates(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ExchangeRates`
+- **Result**: `Task<ApiResult<ExchangeRates, RawError>> ExchangeRatesAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -23,6 +24,7 @@ Accessor: `client.Exchanges` · Source: `src/CoinGecko/Api/Exchanges.cs` · 6 op
 - **Signature**: `ExchangesId(ExchangesIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `dex_pair_format` ← `DexPairFormat`
 - **Returns**: `ExchangesId`
+- **Result**: `Task<ApiResult<ExchangesId, RawError>> ExchangesIdAsResult(ExchangesIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -37,6 +39,7 @@ Accessor: `client.Exchanges` · Source: `src/CoinGecko/Api/Exchanges.cs` · 6 op
 - **Signature**: `ExchangesIdTickers(ExchangesIdTickersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `coin_ids` ← `CoinIds`, `include_exchange_logo` ← `IncludeExchangeLogo`, `page` ← `Page`, `depth` ← `Depth`, `order` ← `Order`, `dex_pair_format` ← `DexPairFormat`
 - **Returns**: `CoinsIdTickers`
+- **Result**: `Task<ApiResult<CoinsIdTickers, RawError>> ExchangesIdTickersAsResult(ExchangesIdTickersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -52,6 +55,7 @@ Accessor: `client.Exchanges` · Source: `src/CoinGecko/Api/Exchanges.cs` · 6 op
 - **Signature**: `ExchangesIdVolumeChart(ExchangesIdVolumeChartRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `days` ← `Days`
 - **Returns**: `IReadOnlyList<IReadOnlyList<ExchangeVolumeChart>>`
+- **Result**: `Task<ApiResult<IReadOnlyList<IReadOnlyList<ExchangeVolumeChart>>, RawError>> ExchangesIdVolumeChartAsResult(ExchangesIdVolumeChartRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -66,6 +70,7 @@ Accessor: `client.Exchanges` · Source: `src/CoinGecko/Api/Exchanges.cs` · 6 op
 - **Signature**: `ExchangesInvoke(ExchangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `per_page` ← `PerPage`, `page` ← `Page`
 - **Returns**: `IReadOnlyList<ExchangeExchanges>`
+- **Result**: `Task<ApiResult<IReadOnlyList<ExchangeExchanges>, RawError>> ExchangesInvokeAsResult(ExchangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -79,6 +84,7 @@ Accessor: `client.Exchanges` · Source: `src/CoinGecko/Api/Exchanges.cs` · 6 op
 - **Signature**: `ExchangesList(ExchangesListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `status` ← `Status`
 - **Returns**: `IReadOnlyList<ExchangesList>`
+- **Result**: `Task<ApiResult<IReadOnlyList<ExchangesList>, RawError>> ExchangesListAsResult(ExchangesListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

@@ -12,6 +12,7 @@ Accessor: `client.PublicTreasuryApi` · Source: `src/CoinGecko/Api/PublicTreasur
 - **Signature**: `PublicTreasuryEntity(PublicTreasuryEntityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `holding_amount_change` ← `HoldingAmountChange`, `holding_change_percentage` ← `HoldingChangePercentage`
 - **Returns**: `PublicTreasuryEntity`
+- **Result**: `Task<ApiResult<PublicTreasuryEntity, RawError>> PublicTreasuryEntityAsResult(PublicTreasuryEntityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -25,6 +26,7 @@ Accessor: `client.PublicTreasuryApi` · Source: `src/CoinGecko/Api/PublicTreasur
 - **Signature**: `PublicTreasuryEntityChart(PublicTreasuryEntityChartRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `days` ← `Days`, `include_empty_intervals` ← `IncludeEmptyIntervals`
 - **Returns**: `PublicTreasuryEntityChart`
+- **Result**: `Task<ApiResult<PublicTreasuryEntityChart, RawError>> PublicTreasuryEntityChartAsResult(PublicTreasuryEntityChartRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -38,6 +40,7 @@ Accessor: `client.PublicTreasuryApi` · Source: `src/CoinGecko/Api/PublicTreasur
 - **Signature**: `PublicTreasuryTransactionHistory(PublicTreasuryTransactionHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `per_page` ← `PerPage`, `page` ← `Page`, `order` ← `Order`, `coin_ids` ← `CoinIds`
 - **Returns**: `PublicTreasuryTransactionHistory`
+- **Result**: `Task<ApiResult<PublicTreasuryTransactionHistory, RawError>> PublicTreasuryTransactionHistoryAsResult(PublicTreasuryTransactionHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

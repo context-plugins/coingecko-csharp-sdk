@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -46,6 +46,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coins.CoinsCategoriesAsResult(new CoinsCategoriesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<CategoryCoinsCategories>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -64,6 +85,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[CategoryCoinsCategories](src/CoinGecko/Models/CategoryCoinsCategories.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;CategoryCoinsCategories&gt;, RawError&gt;&gt; CoinsCategoriesAsResult(CoinsCategoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -109,6 +132,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coins.CoinsCategoriesListAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<CategoriesList>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -117,6 +161,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[CategoriesList](src/CoinGecko/Models/CategoriesList.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;CategoriesList&gt;, RawError&gt;&gt; CoinsCategoriesListAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -166,6 +212,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coins.CoinsContractAddressAsResult(new CoinsContractAddressRequest
+{
+    Id = "ethereum",
+    ContractAddress = "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CoinsContractAddress
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -184,6 +255,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CoinsContractAddress](src/CoinGecko/Models/CoinsContractAddress.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CoinsContractAddress, RawError&gt;&gt; CoinsContractAddressAsResult(CoinsContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -229,6 +302,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coins.CoinsIdAsResult(new CoinsIdRequest { Id = "bitcoin" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CoinsId
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -247,6 +341,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CoinsId](src/CoinGecko/Models/CoinsId.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CoinsId, RawError&gt;&gt; CoinsIdAsResult(CoinsIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -292,6 +388,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coins.CoinsIdHistoryAsResult(new CoinsIdHistoryRequest
+{
+    Id = "bitcoin",
+    Date = "30-12-2025",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CoinsIdHistory
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -310,6 +431,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CoinsIdHistory](src/CoinGecko/Models/CoinsIdHistory.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CoinsIdHistory, RawError&gt;&gt; CoinsIdHistoryAsResult(CoinsIdHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -360,6 +483,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coins.CoinsIdMarketChartAsResult(new CoinsIdMarketChartRequest
+{
+    Id = "bitcoin",
+    VsCurrency = "usd",
+    Days = "1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CoinsMarketChart
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -378,6 +527,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CoinsMarketChart](src/CoinGecko/Models/CoinsMarketChart.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CoinsMarketChart, RawError&gt;&gt; CoinsIdMarketChartAsResult(CoinsIdMarketChartRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -429,6 +580,33 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coins.CoinsIdMarketChartRangeAsResult(new CoinsIdMarketChartRangeRequest
+{
+    Id = "bitcoin",
+    VsCurrency = "usd",
+    From = 1767024000,
+    To = 1777564800,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CoinsMarketChart
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -447,6 +625,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CoinsMarketChart](src/CoinGecko/Models/CoinsMarketChart.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CoinsMarketChart, RawError&gt;&gt; CoinsIdMarketChartRangeAsResult(CoinsIdMarketChartRangeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -497,6 +677,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coins.CoinsIdOhlcAsResult(new CoinsIdOhlcRequest
+{
+    Id = "bitcoin",
+    VsCurrency = "usd",
+    Days = Days._1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<IReadOnlyList<double>>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -515,6 +721,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;IReadOnlyList&lt;double&gt;&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;IReadOnlyList&lt;double&gt;&gt;, RawError&gt;&gt; CoinsIdOhlcAsResult(CoinsIdOhlcRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -560,6 +768,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coins.CoinsIdTickersAsResult(new CoinsIdTickersRequest { Id = "bitcoin" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CoinsIdTickers
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -578,6 +807,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CoinsIdTickers](src/CoinGecko/Models/CoinsIdTickers.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CoinsIdTickers, RawError&gt;&gt; CoinsIdTickersAsResult(CoinsIdTickersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -623,6 +854,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coins.CoinsListAsResult(new CoinsListRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<CoinsList>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -641,6 +893,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[CoinsList](src/CoinGecko/Models/CoinsList.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;CoinsList&gt;, RawError&gt;&gt; CoinsListAsResult(CoinsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -686,6 +940,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coins.CoinsMarketsAsResult(new CoinsMarketsRequest { VsCurrency = "usd" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<CoinsMarket>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -704,6 +979,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[CoinsMarket](src/CoinGecko/Models/CoinsMarket.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;CoinsMarket&gt;, RawError&gt;&gt; CoinsMarketsAsResult(CoinsMarketsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -755,6 +1032,33 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coins.ContractAddressMarketChartAsResult(new ContractAddressMarketChartRequest
+{
+    Id = "ethereum",
+    ContractAddress = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    VsCurrency = "usd",
+    Days = "1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CoinsMarketChart
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -773,6 +1077,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CoinsMarketChart](src/CoinGecko/Models/CoinsMarketChart.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CoinsMarketChart, RawError&gt;&gt; ContractAddressMarketChartAsResult(ContractAddressMarketChartRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -825,6 +1131,34 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coins.ContractAddressMarketChartRangeAsResult(new ContractAddressMarketChartRangeRequest
+{
+    Id = "ethereum",
+    ContractAddress = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    VsCurrency = "usd",
+    From = 1767024000,
+    To = 1777564800,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CoinsMarketChart
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -843,6 +1177,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CoinsMarketChart](src/CoinGecko/Models/CoinsMarketChart.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CoinsMarketChart, RawError&gt;&gt; ContractAddressMarketChartRangeAsResult(ContractAddressMarketChartRangeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -892,6 +1228,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Derivatives.DerivativesExchangesAsResult(new DerivativesExchangesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<DerivativesExchange>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -910,6 +1267,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[DerivativesExchange](src/CoinGecko/Models/DerivativesExchange.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;DerivativesExchange&gt;, RawError&gt;&gt; DerivativesExchangesAsResult(DerivativesExchangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -958,6 +1317,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Derivatives.DerivativesExchangesIdAsResult(new DerivativesExchangesIdRequest
+{
+    Id = "binance_futures",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DerivativesExchangesId
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -976,6 +1359,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[DerivativesExchangesId](src/CoinGecko/Models/DerivativesExchangesId.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DerivativesExchangesId, RawError&gt;&gt; DerivativesExchangesIdAsResult(DerivativesExchangesIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1021,6 +1406,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Derivatives.DerivativesExchangesListAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<DerivativesExchangesList>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -1029,6 +1435,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[DerivativesExchangesList](src/CoinGecko/Models/DerivativesExchangesList.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;DerivativesExchangesList&gt;, RawError&gt;&gt; DerivativesExchangesListAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1074,6 +1482,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Derivatives.DerivativesTickersAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<DerivativesTicker>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -1082,6 +1511,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[DerivativesTicker](src/CoinGecko/Models/DerivativesTicker.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;DerivativesTicker&gt;, RawError&gt;&gt; DerivativesTickersAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1135,6 +1566,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Entities.CompaniesPublicTreasuryAsResult(new CompaniesPublicTreasuryRequest
+{
+    Entity = Entity.Companies,
+    CoinId = "bitcoin",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PublicTreasury
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1153,6 +1609,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[PublicTreasury](src/CoinGecko/Models/AnyOf/PublicTreasury.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PublicTreasury, RawError&gt;&gt; CompaniesPublicTreasuryAsResult(CompaniesPublicTreasuryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1198,6 +1656,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Entities.EntitiesListAsResult(new EntitiesListRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<EntitiesList>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1216,6 +1695,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[EntitiesList](src/CoinGecko/Models/EntitiesList.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;EntitiesList&gt;, RawError&gt;&gt; EntitiesListAsResult(EntitiesListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1265,6 +1746,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Exchanges.ExchangeRatesAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ExchangeRates
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -1273,6 +1775,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ExchangeRates](src/CoinGecko/Models/ExchangeRates.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ExchangeRates, RawError&gt;&gt; ExchangeRatesAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1318,6 +1822,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Exchanges.ExchangesInvokeAsResult(new ExchangesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<ExchangeExchanges>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1336,6 +1861,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[ExchangeExchanges](src/CoinGecko/Models/ExchangeExchanges.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;ExchangeExchanges&gt;, RawError&gt;&gt; ExchangesInvokeAsResult(ExchangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1381,6 +1908,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Exchanges.ExchangesIdAsResult(new ExchangesIdRequest { Id = "binance" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ExchangesId
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1399,6 +1947,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ExchangesId](src/CoinGecko/Models/ExchangesId.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ExchangesId, RawError&gt;&gt; ExchangesIdAsResult(ExchangesIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1444,6 +1994,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Exchanges.ExchangesIdTickersAsResult(new ExchangesIdTickersRequest { Id = "binance" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CoinsIdTickers
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1462,6 +2033,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CoinsIdTickers](src/CoinGecko/Models/CoinsIdTickers.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CoinsIdTickers, RawError&gt;&gt; ExchangesIdTickersAsResult(ExchangesIdTickersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1511,6 +2084,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Exchanges.ExchangesIdVolumeChartAsResult(new ExchangesIdVolumeChartRequest
+{
+    Id = "binance",
+    Days = Days._1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<IReadOnlyList<ExchangeVolumeChart>>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1529,6 +2127,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;IReadOnlyList&lt;[ExchangeVolumeChart](src/CoinGecko/Models/AnyOf/ExchangeVolumeChart.cs)&gt;&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;IReadOnlyList&lt;ExchangeVolumeChart&gt;&gt;, RawError&gt;&gt; ExchangesIdVolumeChartAsResult(ExchangesIdVolumeChartRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1574,6 +2174,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Exchanges.ExchangesListAsResult(new ExchangesListRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<ExchangesList>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1592,6 +2213,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[ExchangesList](src/CoinGecko/Models/ExchangesList.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;ExchangesList&gt;, RawError&gt;&gt; ExchangesListAsResult(ExchangesListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1641,6 +2264,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GlobalApi.CryptoGlobalAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Global
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -1649,6 +2293,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Global](src/CoinGecko/Models/Global.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Global, RawError&gt;&gt; CryptoGlobalAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1694,6 +2340,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GlobalApi.GlobalDefiAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GlobalDeFi
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -1702,6 +2369,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[GlobalDeFi](src/CoinGecko/Models/GlobalDeFi.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GlobalDeFi, RawError&gt;&gt; GlobalDefiAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1751,6 +2420,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Misc.AssetPlatformsListAsResult(new AssetPlatformsListRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<AssetPlatform>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1769,6 +2459,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[AssetPlatform](src/CoinGecko/Models/AssetPlatform.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;AssetPlatform&gt;, RawError&gt;&gt; AssetPlatformsListAsResult(AssetPlatformsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1814,6 +2506,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Misc.PingServerAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PingServer
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -1822,6 +2535,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[PingServer](src/CoinGecko/Models/PingServer.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PingServer, RawError&gt;&gt; PingServerAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1867,6 +2582,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Misc.TokenListsAsResult(new TokenListsRequest { AssetPlatformId = "ethereum" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TokenLists
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1885,6 +2621,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[TokenLists](src/CoinGecko/Models/TokenLists.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TokenLists, RawError&gt;&gt; TokenListsAsResult(TokenListsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1938,6 +2676,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Nfts.NftsContractAddressAsResult(new NftsContractAddressRequest
+{
+    AssetPlatformId = "ethereum",
+    ContractAddress = "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type NftData
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1956,6 +2719,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[NftData](src/CoinGecko/Models/NftData.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;NftData, RawError&gt;&gt; NftsContractAddressAsResult(NftsContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2001,6 +2766,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Nfts.NftsIdAsResult(new NftsIdRequest { Id = "pudgy-penguins" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type NftData
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2019,6 +2805,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[NftData](src/CoinGecko/Models/NftData.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;NftData, RawError&gt;&gt; NftsIdAsResult(NftsIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2064,6 +2852,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Nfts.NftsListAsResult(new NftsListRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<NfTsList>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2082,6 +2891,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[NfTsList](src/CoinGecko/Models/NfTsList.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;NfTsList&gt;, RawError&gt;&gt; NftsListAsResult(NftsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2131,6 +2942,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.DexesListAsResult(new DexesListRequest { Network = "eth" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DexesList
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2149,6 +2981,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[DexesList](src/CoinGecko/Models/DexesList.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DexesList, RawError&gt;&gt; DexesListAsResult(DexesListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2194,6 +3028,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.LatestPoolsListAsResult(new LatestPoolsListRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Pool
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2212,6 +3067,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Pool](src/CoinGecko/Models/Pool.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Pool, RawError&gt;&gt; LatestPoolsListAsResult(LatestPoolsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2257,6 +3114,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.LatestPoolsNetworkAsResult(new LatestPoolsNetworkRequest { Network = "eth" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Pool
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2275,6 +3153,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Pool](src/CoinGecko/Models/Pool.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Pool, RawError&gt;&gt; LatestPoolsNetworkAsResult(LatestPoolsNetworkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2320,6 +3200,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.NetworksListAsResult(new NetworksListRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type NetworksList
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2338,6 +3239,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[NetworksList](src/CoinGecko/Models/NetworksList.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;NetworksList, RawError&gt;&gt; NetworksListAsResult(NetworksListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2387,6 +3290,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.OnchainSimplePriceAsResult(new OnchainSimplePriceRequest
+{
+    Network = "eth",
+    Addresses = "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type OnchainSimplePrice
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2405,6 +3333,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[OnchainSimplePrice](src/CoinGecko/Models/OnchainSimplePrice.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;OnchainSimplePrice, RawError&gt;&gt; OnchainSimplePriceAsResult(OnchainSimplePriceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2454,6 +3384,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.PoolAddressAsResult(new PoolAddressRequest
+{
+    Network = "eth",
+    Address = "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PoolAddressData
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2472,6 +3427,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[PoolAddressData](src/CoinGecko/Models/PoolAddressData.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PoolAddressData, RawError&gt;&gt; PoolAddressAsResult(PoolAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2522,6 +3479,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.PoolOhlcvContractAddressAsResult(new PoolOhlcvContractAddressRequest
+{
+    Network = "eth",
+    PoolAddress = "0x06da0fd433c1a5d7a4faa01111c044910a184553",
+    Timeframe = Timeframe.Day,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Ohlcv
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2540,6 +3523,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Ohlcv](src/CoinGecko/Models/Ohlcv.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Ohlcv, RawError&gt;&gt; PoolOhlcvContractAddressAsResult(PoolOhlcvContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2589,6 +3574,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.PoolTokenInfoContractAddressAsResult(new PoolTokenInfoContractAddressRequest
+{
+    Network = "solana",
+    PoolAddress = "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PoolTokensInfo
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2607,6 +3617,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[PoolTokensInfo](src/CoinGecko/Models/PoolTokensInfo.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PoolTokensInfo, RawError&gt;&gt; PoolTokenInfoContractAddressAsResult(PoolTokenInfoContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2656,6 +3668,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.PoolTradesContractAddressAsResult(new PoolTradesContractAddressRequest
+{
+    Network = "eth",
+    PoolAddress = "0x06da0fd433c1a5d7a4faa01111c044910a184553",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Trades
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2674,6 +3711,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Trades](src/CoinGecko/Models/Trades.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Trades, RawError&gt;&gt; PoolTradesContractAddressAsResult(PoolTradesContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2723,6 +3762,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.PoolsAddressesAsResult(new PoolsAddressesRequest
+{
+    Network = "eth",
+    Addresses = "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MultiPoolAddressData
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2741,6 +3805,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[MultiPoolAddressData](src/CoinGecko/Models/MultiPoolAddressData.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MultiPoolAddressData, RawError&gt;&gt; PoolsAddressesAsResult(PoolsAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2786,6 +3852,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.SearchPoolsAsResult(new SearchPoolsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PoolSearch
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2804,6 +3891,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[PoolSearch](src/CoinGecko/Models/PoolSearch.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PoolSearch, RawError&gt;&gt; SearchPoolsAsResult(SearchPoolsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2853,6 +3942,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.TokenDataContractAddressAsResult(new TokenDataContractAddressRequest
+{
+    Network = "eth",
+    Address = "0xdac17f958d2ee523a2206206994597c13d831ec7",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TokenData
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2871,6 +3985,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[TokenData](src/CoinGecko/Models/TokenData.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TokenData, RawError&gt;&gt; TokenDataContractAddressAsResult(TokenDataContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2920,6 +4036,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.TokenInfoContractAddressAsResult(new TokenInfoContractAddressRequest
+{
+    Network = "solana",
+    Address = "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TokenInfo
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2938,6 +4079,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[TokenInfo](src/CoinGecko/Models/TokenInfo.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TokenInfo, RawError&gt;&gt; TokenInfoContractAddressAsResult(TokenInfoContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2987,6 +4130,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.TokensDataContractAddressesAsResult(new TokensDataContractAddressesRequest
+{
+    Network = "solana",
+    Addresses = "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN,2g4LS3y2myPe6vj9wTvoBE1wKqxvhnZPoZA9QU9upump",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MultiTokenData
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3005,6 +4173,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[MultiTokenData](src/CoinGecko/Models/MultiTokenData.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MultiTokenData, RawError&gt;&gt; TokensDataContractAddressesAsResult(TokensDataContractAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3050,6 +4220,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.TokensInfoRecentUpdatedAsResult(new TokensInfoRecentUpdatedRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TokenInfoRecentlyUpdated
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3068,6 +4259,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[TokenInfoRecentlyUpdated](src/CoinGecko/Models/TokenInfoRecentlyUpdated.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TokenInfoRecentlyUpdated, RawError&gt;&gt; TokensInfoRecentUpdatedAsResult(TokensInfoRecentUpdatedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3117,6 +4310,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.TopPoolsContractAddressAsResult(new TopPoolsContractAddressRequest
+{
+    Network = "eth",
+    TokenAddress = "0xdac17f958d2ee523a2206206994597c13d831ec7",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Pool
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3135,6 +4353,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Pool](src/CoinGecko/Models/Pool.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Pool, RawError&gt;&gt; TopPoolsContractAddressAsResult(TopPoolsContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3180,6 +4400,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.TopPoolsDexAsResult(new TopPoolsDexRequest { Network = "eth", Dex = "sushiswap" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Pool
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3198,6 +4439,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Pool](src/CoinGecko/Models/Pool.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Pool, RawError&gt;&gt; TopPoolsDexAsResult(TopPoolsDexRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3243,6 +4486,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.TopPoolsNetworkAsResult(new TopPoolsNetworkRequest { Network = "eth" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Pool
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3261,6 +4525,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Pool](src/CoinGecko/Models/Pool.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Pool, RawError&gt;&gt; TopPoolsNetworkAsResult(TopPoolsNetworkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3306,6 +4572,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.TrendingPoolsListAsResult(new TrendingPoolsListRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Pool
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3324,6 +4611,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Pool](src/CoinGecko/Models/Pool.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Pool, RawError&gt;&gt; TrendingPoolsListAsResult(TrendingPoolsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3369,6 +4658,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onchain.TrendingPoolsNetworkAsResult(new TrendingPoolsNetworkRequest { Network = "eth" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Pool
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3387,6 +4697,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Pool](src/CoinGecko/Models/Pool.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Pool, RawError&gt;&gt; TrendingPoolsNetworkAsResult(TrendingPoolsNetworkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3439,6 +4751,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PublicTreasuryApi.PublicTreasuryEntityAsResult(new PublicTreasuryEntityRequest
+{
+    EntityId = "strategy",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PublicTreasuryEntity
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3457,6 +4793,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[PublicTreasuryEntity](src/CoinGecko/Models/PublicTreasuryEntity.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PublicTreasuryEntity, RawError&gt;&gt; PublicTreasuryEntityAsResult(PublicTreasuryEntityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3507,6 +4845,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PublicTreasuryApi.PublicTreasuryEntityChartAsResult(new PublicTreasuryEntityChartRequest
+{
+    EntityId = "strategy",
+    CoinId = "bitcoin",
+    Days = "365",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PublicTreasuryEntityChart
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3525,6 +4889,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[PublicTreasuryEntityChart](src/CoinGecko/Models/PublicTreasuryEntityChart.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PublicTreasuryEntityChart, RawError&gt;&gt; PublicTreasuryEntityChartAsResult(PublicTreasuryEntityChartRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3571,6 +4937,28 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PublicTreasuryApi.PublicTreasuryTransactionHistoryAsResult(
+    new PublicTreasuryTransactionHistoryRequest { EntityId = "strategy" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PublicTreasuryTransactionHistory
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3589,6 +4977,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[PublicTreasuryTransactionHistory](src/CoinGecko/Models/PublicTreasuryTransactionHistory.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PublicTreasuryTransactionHistory, RawError&gt;&gt; PublicTreasuryTransactionHistoryAsResult(PublicTreasuryTransactionHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3638,6 +5028,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SearchApi.SearchDataAsResult(new SearchDataRequest { Query = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Search
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3656,6 +5067,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Search](src/CoinGecko/Models/Search.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Search, RawError&gt;&gt; SearchDataAsResult(SearchDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3701,6 +5114,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SearchApi.TrendingSearchAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TrendingSearch
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -3709,6 +5143,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[TrendingSearch](src/CoinGecko/Models/TrendingSearch.cs)</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TrendingSearch, RawError&gt;&gt; TrendingSearchAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3758,6 +5194,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Simple.SimplePriceAsResult(new SimplePriceRequest { VsCurrencies = "usd" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, SimplePrice>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3776,6 +5233,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, [SimplePrice](src/CoinGecko/Models/SimplePrice.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, SimplePrice&gt;, RawError&gt;&gt; SimplePriceAsResult(SimplePriceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3821,6 +5280,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Simple.SimpleSupportedCurrenciesAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<string>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -3829,6 +5309,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;string&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;string&gt;, RawError&gt;&gt; SimpleSupportedCurrenciesAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3879,6 +5361,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Simple.SimpleTokenPriceAsResult(new SimpleTokenPriceRequest
+{
+    Id = "ethereum",
+    ContractAddresses = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    VsCurrencies = "usd",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, SimplePrice>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3897,6 +5405,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, [SimplePrice](src/CoinGecko/Models/SimplePrice.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/CoinGecko/Core/Exceptions/ApiException.cs)&lt;[RawError](src/CoinGecko/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, SimplePrice&gt;, RawError&gt;&gt; SimpleTokenPriceAsResult(SimpleTokenPriceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

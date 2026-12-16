@@ -63,6 +63,36 @@ public sealed class Entities
             cancellationToken);
 
     /// <summary>
+    /// Crypto Treasury Holdings by Coin ID
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PublicTreasury"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// To query public companies' and governments' cryptocurrency holdings by coin ID
+    /// </remarks>
+    public Task<ApiResult<PublicTreasury, RawError>> CompaniesPublicTreasuryAsResult(CompaniesPublicTreasuryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/{entity}/public_treasury/{coin_id}"),
+            [new TemplateParam("entity", request.Entity), new TemplateParam("coin_id", request.CoinId)],
+            [
+                new Param("per_page", request.PerPage),
+                new Param("page", request.Page),
+                new Param("order", request.Order),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<PublicTreasury>(),
+            RawErrorResponse.Instance,
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Entities List
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -77,6 +107,36 @@ public sealed class Entities
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/entities/list"),
+            [],
+            [
+                new Param("entity_type", request.EntityType),
+                new Param("per_page", request.PerPage),
+                new Param("page", request.Page),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<EntitiesList>>(),
+            RawErrorResponse.Instance,
+            AuthScheme.Any(_auth.HeaderAuth, _auth.QueryAuth),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Entities List
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="EntitiesList"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// To query all the supported entities on CoinGecko with entity ID, name, symbol, and country
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<EntitiesList>, RawError>> EntitiesListAsResult(EntitiesListRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/entities/list"),
             [],
             [

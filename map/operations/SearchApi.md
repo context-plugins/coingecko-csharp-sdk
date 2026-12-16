@@ -13,6 +13,7 @@ Accessor: `client.SearchApi` · Source: `src/CoinGecko/Api/SearchApi.cs` · 2 op
   - required: `Query`
 - **Query params (wire ← C#)**: `query` ← `Query`
 - **Returns**: `Search`
+- **Result**: `Task<ApiResult<Search, RawError>> SearchDataAsResult(SearchDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -25,6 +26,7 @@ Accessor: `client.SearchApi` · Source: `src/CoinGecko/Api/SearchApi.cs` · 2 op
 - **Auth**: `options.HeaderAuth` OR `options.QueryAuth`
 - **Signature**: `TrendingSearch(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TrendingSearch`
+- **Result**: `Task<ApiResult<TrendingSearch, RawError>> TrendingSearchAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

@@ -12,6 +12,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `DexesList(DexesListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`
 - **Returns**: `DexesList`
+- **Result**: `Task<ApiResult<DexesList, RawError>> DexesListAsResult(DexesListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -25,6 +26,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `LatestPoolsList(LatestPoolsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include` ← `Include`, `page` ← `Page`, `include_gt_community_data` ← `IncludeGtCommunityData`
 - **Returns**: `Pool`
+- **Result**: `Task<ApiResult<Pool, RawError>> LatestPoolsListAsResult(LatestPoolsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -38,6 +40,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `LatestPoolsNetwork(LatestPoolsNetworkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include` ← `Include`, `page` ← `Page`, `include_gt_community_data` ← `IncludeGtCommunityData`
 - **Returns**: `Pool`
+- **Result**: `Task<ApiResult<Pool, RawError>> LatestPoolsNetworkAsResult(LatestPoolsNetworkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -51,6 +54,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `NetworksList(NetworksListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`
 - **Returns**: `NetworksList`
+- **Result**: `Task<ApiResult<NetworksList, RawError>> NetworksListAsResult(NetworksListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -64,6 +68,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `OnchainSimplePrice(OnchainSimplePriceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include_market_cap` ← `IncludeMarketCap`, `mcap_fdv_fallback` ← `McapFdvFallback`, `include_24hr_vol` ← `Include24HrVol`, `include_24hr_price_change` ← `Include24HrPriceChange`, `include_total_reserve_in_usd` ← `IncludeTotalReserveInUsd`, `include_inactive_source` ← `IncludeInactiveSource`
 - **Returns**: `OnchainSimplePrice`
+- **Result**: `Task<ApiResult<OnchainSimplePrice, RawError>> OnchainSimplePriceAsResult(OnchainSimplePriceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -77,6 +82,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `PoolAddress(PoolAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include` ← `Include`, `include_volume_breakdown` ← `IncludeVolumeBreakdown`, `include_composition` ← `IncludeComposition`
 - **Returns**: `PoolAddressData`
+- **Result**: `Task<ApiResult<PoolAddressData, RawError>> PoolAddressAsResult(PoolAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -90,6 +96,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `PoolOhlcvContractAddress(PoolOhlcvContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `aggregate` ← `Aggregate`, `before_timestamp` ← `BeforeTimestamp`, `limit` ← `Limit`, `currency` ← `Currency`, `token` ← `Token`, `include_empty_intervals` ← `IncludeEmptyIntervals`
 - **Returns**: `Ohlcv`
+- **Result**: `Task<ApiResult<Ohlcv, RawError>> PoolOhlcvContractAddressAsResult(PoolOhlcvContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -105,6 +112,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `PoolTokenInfoContractAddress(PoolTokenInfoContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `PoolTokensInfo`
+- **Result**: `Task<ApiResult<PoolTokensInfo, RawError>> PoolTokenInfoContractAddressAsResult(PoolTokenInfoContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -119,6 +127,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `PoolTradesContractAddress(PoolTradesContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `trade_volume_in_usd_greater_than` ← `TradeVolumeInUsdGreaterThan`, `token` ← `Token`
 - **Returns**: `Trades`
+- **Result**: `Task<ApiResult<Trades, RawError>> PoolTradesContractAddressAsResult(PoolTradesContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -132,6 +141,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `PoolsAddresses(PoolsAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include` ← `Include`, `include_volume_breakdown` ← `IncludeVolumeBreakdown`, `include_composition` ← `IncludeComposition`
 - **Returns**: `MultiPoolAddressData`
+- **Result**: `Task<ApiResult<MultiPoolAddressData, RawError>> PoolsAddressesAsResult(PoolsAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -145,6 +155,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `SearchPools(SearchPoolsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `query` ← `Query`, `network` ← `Network`, `include` ← `Include`, `page` ← `Page`
 - **Returns**: `PoolSearch`
+- **Result**: `Task<ApiResult<PoolSearch, RawError>> SearchPoolsAsResult(SearchPoolsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -158,6 +169,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `TokenDataContractAddress(TokenDataContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include` ← `Include`, `include_composition` ← `IncludeComposition`, `include_inactive_source` ← `IncludeInactiveSource`
 - **Returns**: `TokenData`
+- **Result**: `Task<ApiResult<TokenData, RawError>> TokenDataContractAddressAsResult(TokenDataContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -171,6 +183,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Auth**: `options.HeaderAuth` OR `options.QueryAuth`
 - **Signature**: `TokenInfoContractAddress(TokenInfoContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TokenInfo`
+- **Result**: `Task<ApiResult<TokenInfo, RawError>> TokenInfoContractAddressAsResult(TokenInfoContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -184,6 +197,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `TokensDataContractAddresses(TokensDataContractAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include` ← `Include`, `include_composition` ← `IncludeComposition`, `include_inactive_source` ← `IncludeInactiveSource`
 - **Returns**: `MultiTokenData`
+- **Result**: `Task<ApiResult<MultiTokenData, RawError>> TokensDataContractAddressesAsResult(TokensDataContractAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -198,6 +212,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `TokensInfoRecentUpdated(TokensInfoRecentUpdatedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include` ← `Include`, `network` ← `Network`
 - **Returns**: `TokenInfoRecentlyUpdated`
+- **Result**: `Task<ApiResult<TokenInfoRecentlyUpdated, RawError>> TokensInfoRecentUpdatedAsResult(TokensInfoRecentUpdatedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -212,6 +227,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `TopPoolsContractAddress(TopPoolsContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include` ← `Include`, `include_inactive_source` ← `IncludeInactiveSource`, `page` ← `Page`, `sort` ← `Sort`, `include_gt_community_data` ← `IncludeGtCommunityData`
 - **Returns**: `Pool`
+- **Result**: `Task<ApiResult<Pool, RawError>> TopPoolsContractAddressAsResult(TopPoolsContractAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -226,6 +242,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `TopPoolsDex(TopPoolsDexRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include` ← `Include`, `page` ← `Page`, `sort` ← `Sort`, `include_gt_community_data` ← `IncludeGtCommunityData`
 - **Returns**: `Pool`
+- **Result**: `Task<ApiResult<Pool, RawError>> TopPoolsDexAsResult(TopPoolsDexRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -240,6 +257,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `TopPoolsNetwork(TopPoolsNetworkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include` ← `Include`, `page` ← `Page`, `sort` ← `Sort`, `include_gt_community_data` ← `IncludeGtCommunityData`
 - **Returns**: `Pool`
+- **Result**: `Task<ApiResult<Pool, RawError>> TopPoolsNetworkAsResult(TopPoolsNetworkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -254,6 +272,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `TrendingPoolsList(TrendingPoolsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include` ← `Include`, `page` ← `Page`, `duration` ← `Duration`, `include_gt_community_data` ← `IncludeGtCommunityData`
 - **Returns**: `Pool`
+- **Result**: `Task<ApiResult<Pool, RawError>> TrendingPoolsListAsResult(TrendingPoolsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -268,6 +287,7 @@ Accessor: `client.Onchain` · Source: `src/CoinGecko/Api/Onchain.cs` · 20 opera
 - **Signature**: `TrendingPoolsNetwork(TrendingPoolsNetworkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include` ← `Include`, `page` ← `Page`, `duration` ← `Duration`, `include_gt_community_data` ← `IncludeGtCommunityData`
 - **Returns**: `Pool`
+- **Result**: `Task<ApiResult<Pool, RawError>> TrendingPoolsNetworkAsResult(TrendingPoolsNetworkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

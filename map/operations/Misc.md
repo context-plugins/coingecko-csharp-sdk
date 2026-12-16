@@ -12,6 +12,7 @@ Accessor: `client.Misc` · Source: `src/CoinGecko/Api/Misc.cs` · 3 operations
 - **Signature**: `AssetPlatformsList(AssetPlatformsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `filter` ← `Filter`
 - **Returns**: `IReadOnlyList<AssetPlatform>`
+- **Result**: `Task<ApiResult<IReadOnlyList<AssetPlatform>, RawError>> AssetPlatformsListAsResult(AssetPlatformsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -25,6 +26,7 @@ Accessor: `client.Misc` · Source: `src/CoinGecko/Api/Misc.cs` · 3 operations
 - **Auth**: `options.HeaderAuth` OR `options.QueryAuth`
 - **Signature**: `PingServer(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `PingServer`
+- **Result**: `Task<ApiResult<PingServer, RawError>> PingServerAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -36,6 +38,7 @@ Accessor: `client.Misc` · Source: `src/CoinGecko/Api/Misc.cs` · 3 operations
 - **Auth**: `options.HeaderAuth` OR `options.QueryAuth`
 - **Signature**: `TokenLists(TokenListsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TokenLists`
+- **Result**: `Task<ApiResult<TokenLists, RawError>> TokenListsAsResult(TokenListsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

@@ -11,6 +11,7 @@ Accessor: `client.GlobalApi` · Source: `src/CoinGecko/Api/GlobalApi.cs` · 2 op
 - **Auth**: `options.HeaderAuth` OR `options.QueryAuth`
 - **Signature**: `CryptoGlobal(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `Global`
+- **Result**: `Task<ApiResult<Global, RawError>> CryptoGlobalAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -22,6 +23,7 @@ Accessor: `client.GlobalApi` · Source: `src/CoinGecko/Api/GlobalApi.cs` · 2 op
 - **Auth**: `options.HeaderAuth` OR `options.QueryAuth`
 - **Signature**: `GlobalDefi(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GlobalDeFi`
+- **Result**: `Task<ApiResult<GlobalDeFi, RawError>> GlobalDefiAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

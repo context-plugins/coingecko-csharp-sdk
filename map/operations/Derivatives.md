@@ -12,6 +12,7 @@ Accessor: `client.Derivatives` · Source: `src/CoinGecko/Api/Derivatives.cs` · 
 - **Signature**: `DerivativesExchanges(DerivativesExchangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `order` ← `Order`, `per_page` ← `PerPage`, `page` ← `Page`
 - **Returns**: `IReadOnlyList<DerivativesExchange>`
+- **Result**: `Task<ApiResult<IReadOnlyList<DerivativesExchange>, RawError>> DerivativesExchangesAsResult(DerivativesExchangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -26,6 +27,7 @@ Accessor: `client.Derivatives` · Source: `src/CoinGecko/Api/Derivatives.cs` · 
 - **Signature**: `DerivativesExchangesId(DerivativesExchangesIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include_tickers` ← `IncludeTickers`
 - **Returns**: `DerivativesExchangesId`
+- **Result**: `Task<ApiResult<DerivativesExchangesId, RawError>> DerivativesExchangesIdAsResult(DerivativesExchangesIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -39,6 +41,7 @@ Accessor: `client.Derivatives` · Source: `src/CoinGecko/Api/Derivatives.cs` · 
 - **Auth**: `options.HeaderAuth` OR `options.QueryAuth`
 - **Signature**: `DerivativesExchangesList(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<DerivativesExchangesList>`
+- **Result**: `Task<ApiResult<IReadOnlyList<DerivativesExchangesList>, RawError>> DerivativesExchangesListAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -50,6 +53,7 @@ Accessor: `client.Derivatives` · Source: `src/CoinGecko/Api/Derivatives.cs` · 
 - **Auth**: `options.HeaderAuth` OR `options.QueryAuth`
 - **Signature**: `DerivativesTickers(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<DerivativesTicker>`
+- **Result**: `Task<ApiResult<IReadOnlyList<DerivativesTicker>, RawError>> DerivativesTickersAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
